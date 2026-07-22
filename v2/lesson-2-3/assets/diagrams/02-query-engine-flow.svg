@@ -1,0 +1,42 @@
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">QueryEngine 查询流程图</title>
+  <desc id="desc">展示 Question 到检索 top_k nodes 到 LLM answer 的最小查询流程。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .accent { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 22px; font-weight: 700; }
+      .sub { font-size: 17px; }
+      .note { font-size: 18px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="360" rx="24"/>
+  <text class="text title" x="40" y="50">QueryEngine：先检索，再生成</text>
+
+  <rect class="accent" x="50" y="127" width="150" height="96" rx="18"/>
+  <text class="text label" x="87" y="168">Question</text>
+
+  <rect class="card" x="280" y="115" width="220" height="120" rx="18"/>
+  <text class="text label" x="323" y="160">Retrieve top_k</text>
+  <text class="text sub" x="322" y="193">找最相关的 Node</text>
+
+  <rect class="accent" x="580" y="115" width="190" height="120" rx="18"/>
+  <text class="text label" x="622" y="160">Context</text>
+  <text class="text sub" x="608" y="193">命中片段拼成上下文</text>
+
+  <rect class="card" x="850" y="127" width="150" height="96" rx="18"/>
+  <text class="text label" x="904" y="168">LLM</text>
+
+  <path class="arrow" d="M200 175 H260"/>
+  <path class="arrow" d="M500 175 H560"/>
+  <path class="arrow" d="M770 175 H830"/>
+
+  <text class="text note" x="40" y="305">top_k 太小可能漏信息；太大可能带来噪声。</text>
+</svg>

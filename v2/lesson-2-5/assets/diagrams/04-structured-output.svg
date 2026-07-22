@@ -1,0 +1,42 @@
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg">
+  <title>结构化输出</title>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .free { fill: #FEE2E2; stroke: #DC2626; stroke-width: 2; }
+      .schema { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .ok { fill: #D1FAE5; stroke: #059669; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .t { font-size: 24px; font-weight: 700; }
+      .s { font-size: 17px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 3; fill: none; marker-end: url(#m); }
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8"/></marker>
+  </defs>
+  <rect class="bg" width="1080" height="360" rx="24"/>
+  <text class="text t" x="40" y="48">结构化输出：从「散文」到「可校验对象」</text>
+
+  <rect class="free" x="40" y="80" width="300" height="220" rx="14"/>
+  <text class="text t" x="95" y="120">自由文本</text>
+  <text class="text s" x="58" y="155">下游难解析</text>
+  <text class="text s" x="58" y="185">字段易缺失</text>
+  <text class="text s" x="58" y="215">类型无保障</text>
+
+  <path class="arrow" d="M340 190 H420"/>
+
+  <rect class="schema" x="420" y="80" width="300" height="220" rx="14"/>
+  <text class="text t" x="455" y="120">Pydantic Schema</text>
+  <text class="text s" x="438" y="155">字段名 / 类型 / 约束</text>
+  <text class="text s" x="438" y="185">description 供模型对齐语义</text>
+  <text class="text s" x="438" y="215">with_structured_output</text>
+
+  <path class="arrow" d="M720 190 H800"/>
+
+  <rect class="ok" x="800" y="80" width="240" height="220" rx="14"/>
+  <text class="text t" x="830" y="120">程序内对象</text>
+  <text class="text s" x="818" y="160">JSON 序列化</text>
+  <text class="text s" x="818" y="190">入库存证</text>
+  <text class="text s" x="818" y="220">强类型流水线</text>
+
+  <text class="text s" x="40" y="330">失败时：回退 JSON 模式、重试、或降级规则解析（需监控）</text>
+</svg>

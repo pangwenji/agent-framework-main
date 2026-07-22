@@ -1,0 +1,39 @@
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">客服意图识别最小链路图</title>
+  <desc id="desc">展示用户消息经过意图识别提示、模型判断与结果整理后输出客服意图结论的最小流程。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .accent { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 22px; font-weight: 700; }
+      .sub { font-size: 17px; }
+      .note { font-size: 18px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="360" rx="24"/>
+  <text class="text title" x="40" y="50">LCEL：客服意图识别最小链</text>
+
+  <rect class="accent" x="70" y="127" width="240" height="96" rx="18"/>
+  <text class="text label" x="118" y="168">用户消息</text>
+  <text class="text sub" x="104" y="196">一条原始客服提问</text>
+
+  <rect class="card" x="420" y="127" width="240" height="96" rx="18"/>
+  <text class="text label" x="450" y="168">Intent Prompt</text>
+  <text class="text sub" x="452" y="196">候选意图 + 业务规则</text>
+
+  <rect class="accent" x="770" y="127" width="240" height="96" rx="18"/>
+  <text class="text label" x="844" y="168">意图结果</text>
+  <text class="text sub" x="804" y="196">类别 + 原因 / 可继续路由</text>
+
+  <path class="arrow" d="M310 175 H400"/>
+  <path class="arrow" d="M660 175 H750"/>
+
+  <text class="text note" x="40" y="305">心智模型：先把客服规则组织进 Prompt，再让模型输出系统可继续使用的识别结果。</text>
+</svg>

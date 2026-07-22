@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">StateGraph 概念</title>
+  <desc id="desc">StateGraph 用共享 State 连接各节点，compile 后可 invoke。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .box { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .state { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 20px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+  <rect class="bg" width="1080" height="360" rx="24"/>
+  <text class="text title" x="40" y="50">StateGraph：共享 State + 可编译执行</text>
+  <rect class="state" x="420" y="70" width="240" height="80" rx="16"/>
+  <text class="text label" x="480" y="115">State</text>
+  <text class="text sub" x="448" y="138">log / score / ...</text>
+  <rect class="box" x="120" y="200" width="140" height="64" rx="12"/>
+  <text class="text label" x="155" y="238">node A</text>
+  <rect class="box" x="470" y="200" width="140" height="64" rx="12"/>
+  <text class="text label" x="505" y="238">node B</text>
+  <rect class="box" x="820" y="200" width="140" height="64" rx="12"/>
+  <text class="text label" x="865" y="238">END</text>
+  <path class="arrow" d="M260 232 H460"/>
+  <path class="arrow" d="M610 232 H810"/>
+  <text class="text sub" x="40" y="320">builder: add_node / add_edge -&gt; compile() -&gt; invoke()</text>
+</svg>

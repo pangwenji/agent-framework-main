@@ -1,0 +1,16 @@
+[project]
+name = "lesson-2-1"
+version = "0.1.0"
+description = "LangChain 入门课件示例（通义千问 + LCEL）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain-core>=0.3.0",
+    "langchain-community>=0.3.0",
+    "dashscope>=1.14.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.uv]
+# 本章仅为脚本示例目录，不把当前文件夹当作可安装的 Python 包。
+package = false

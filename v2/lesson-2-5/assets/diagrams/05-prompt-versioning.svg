@@ -1,0 +1,38 @@
+<svg width="1080" height="340" viewBox="0 0 1080 340" xmlns="http://www.w3.org/2000/svg">
+  <title>提示词版本管理</title>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .file { fill: #FFFFFF; stroke: #64748B; stroke-width: 2; stroke-dasharray: 5 4; }
+      .code { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .t { font-size: 24px; font-weight: 700; }
+      .s { font-size: 17px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 3; fill: none; marker-end: url(#m); }
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8"/></marker>
+  </defs>
+  <rect class="bg" width="1080" height="340" rx="24"/>
+  <text class="text t" x="40" y="48">版本管理：提示词进仓库，与代码同检视</text>
+
+  <rect class="file" x="40" y="85" width="200" height="90" rx="12"/>
+  <text class="text s" x="75" y="130">v1.txt</text>
+  <text class="text s" x="58" y="158" font-size="14px">customer_reply</text>
+
+  <rect class="file" x="270" y="85" width="200" height="90" rx="12"/>
+  <text class="text s" x="305" y="130">v2.txt</text>
+  <text class="text s" x="252" y="158" font-size="14px">共情 + 可执行下一步</text>
+
+  <path class="arrow" d="M240 130 H270"/>
+
+  <rect class="code" x="520" y="75" width="520" height="110" rx="16"/>
+  <text class="text s" x="538" y="115">load_text(version) → ChatPromptTemplate(system=…)</text>
+  <text class="text s" x="538" y="145">同一用户用例回归：对比输出 / 评分 / 人工抽检</text>
+  <text class="text s" x="538" y="175" font-size="14px" fill="#64748B">进阶：按环境注入变量、与特性开关联动</text>
+
+  <path class="arrow" d="M470 130 H520"/>
+
+  <text class="text s" x="40" y="230">反模式：多环境复制粘贴同一段超长 f-string，事后无法 diff 归因</text>
+  <text class="text s" x="40" y="265">最小可行：examples/prompts/ + Git 历史 + PR 自述修改动机</text>
+  <text class="text s" x="40" y="300">参考：examples/reference/05_prompt_versioning.py</text>
+</svg>

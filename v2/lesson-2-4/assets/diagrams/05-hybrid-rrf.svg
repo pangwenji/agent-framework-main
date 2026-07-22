@@ -1,0 +1,58 @@
+<svg width="1080" height="440" viewBox="0 0 1080 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">混合检索与 RRF</title>
+  <desc id="desc">向量路与 BM25 路合并为 RRF 排序。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .q { fill: #FEF3C7; stroke: #D97706; stroke-width: 2; }
+      .v { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .b { fill: #D1FAE5; stroke: #059669; stroke-width: 2; }
+      .r { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 2; }
+      .out { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 26px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .sub { font-size: 15px; fill: #475569; }
+      .arrow { stroke: #2563EB; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .arrowg { stroke: #059669; stroke-width: 3; fill: none; marker-end: url(#arrowg); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrowg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#059669" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="440" rx="24"/>
+  <text class="text title" x="40" y="48">混合检索：稠密向量 + BM25，RRF 融合排名</text>
+
+  <rect class="q" x="480" y="85" width="120" height="72" rx="14"/>
+  <text class="text label" x="512" y="128">查询</text>
+
+  <path class="arrow" d="M500 157 L500 200 L320 200 L320 230"/>
+  <path class="arrowg" d="M580 157 L580 200 L760 200 L760 230"/>
+
+  <rect class="v" x="190" y="235" width="260" height="95" rx="16"/>
+  <text class="text label" x="245" y="275">向量检索 top_k</text>
+  <text class="text sub" x="210" y="305">语义、同义改写</text>
+  <text class="text sub" x="210" y="325">专名弱时靠 BM25 补</text>
+
+  <rect class="b" x="630" y="235" width="260" height="95" rx="16"/>
+  <text class="text label" x="705" y="275">BM25 top_k</text>
+  <text class="text sub" x="650" y="305">型号 SKU 罕见词</text>
+  <text class="text sub" x="650" y="325">分词质量敏感</text>
+
+  <path class="arrow" d="M320 330 L320 375 L400 375"/>
+  <path class="arrowg" d="M760 330 L760 375 L660 375"/>
+
+  <rect class="r" x="400" y="345" width="240" height="70" rx="16"/>
+  <text class="text label" x="478" y="388">RRF 合并</text>
+  <text class="text sub" x="418" y="408">融合排名，减轻分数不可比</text>
+
+  <path class="arrow" d="M640 380 H780"/>
+
+  <rect class="out" x="780" y="345" width="260" height="70" rx="16"/>
+  <text class="text label" x="825" y="388">最终列表</text>
+
+<!--  <text class="text sub" x="40" y="415">LlamaIndex：QueryFusionRetriever，RECIPROCAL_RANK；需可解析 LLM，课堂可用 MockLLM</text>-->
+</svg>

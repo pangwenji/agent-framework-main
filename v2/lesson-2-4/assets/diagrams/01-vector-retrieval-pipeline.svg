@@ -1,0 +1,65 @@
+<svg width="1080" height="380" viewBox="0 0 1080 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">向量检索总览流程</title>
+  <desc id="desc">从原文切块、嵌入、入库、查询到近邻检索与混合排序的流程。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .accent { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .query { fill: #FEF3C7; stroke: #D97706; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 26px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .sub { font-size: 14px; fill: #475569; }
+      .arrow { stroke: #1D4ED8; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .arrowq { stroke: #D97706; stroke-width: 3; fill: none; marker-end: url(#arrowq); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+    <marker id="arrowq" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#D97706" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="380" rx="24"/>
+  <text class="text title" x="40" y="48">向量检索链路总览：从嵌入到稳定召回</text>
+
+  <rect class="accent" x="40" y="88" width="140" height="78" rx="14"/>
+  <text class="text label" x="58" y="122">原文 / 切块</text>
+  <text class="text sub" x="50" y="145">Node 级资料</text>
+
+  <rect class="card" x="210" y="88" width="130" height="78" rx="14"/>
+  <text class="text label" x="225" y="122">Embedding</text>
+  <text class="text sub" x="218" y="145">稠密向量</text>
+
+  <rect class="accent" x="370" y="88" width="150" height="78" rx="14"/>
+  <text class="text label" x="395" y="122">向量库</text>
+  <text class="text sub" x="385" y="145">Chroma / FAISS</text>
+
+  <rect class="card" x="550" y="88" width="150" height="78" rx="14"/>
+  <text class="text label" x="575" y="122">近邻检索</text>
+  <text class="text sub" x="570" y="145">top_k / MMR</text>
+
+  <rect class="accent" x="730" y="88" width="150" height="78" rx="14"/>
+  <text class="text label" x="740" y="122">混合 / 后处理</text>
+  <text class="text sub" x="738" y="145">RRF、阈值</text>
+
+  <rect class="card" x="910" y="88" width="130" height="78" rx="14"/>
+  <text class="text label" x="925" y="122">LLM / 证据</text>
+  <text class="text sub" x="920" y="145">上下文拼装</text>
+
+  <path class="arrow" d="M180 127 H210"/>
+  <path class="arrow" d="M340 127 H370"/>
+  <path class="arrow" d="M520 127 H550"/>
+  <path class="arrow" d="M700 127 H730"/>
+  <path class="arrow" d="M880 127 H910"/>
+
+  <rect class="query" x="210" y="220" width="130" height="64" rx="14"/>
+  <text class="text label" x="238" y="258">用户查询</text>
+
+  <path class="arrowq" d="M275 220 L275 166"/>
+
+  <text class="text sub" x="350" y="208">查询向量化后与库内向量比相似度</text>
+
+  <text class="text sub" x="40" y="330">蓝线：建库与入库主路径；橙框：提问时的查询向量（示意连到 Embedding / 检索阶段）</text>
+</svg>

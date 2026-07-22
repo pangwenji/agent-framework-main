@@ -1,0 +1,36 @@
+<svg width="1080" height="400" viewBox="0 0 1080 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Chroma 与 FAISS 对比</title>
+  <desc id="desc">Chroma 嵌入式持久化与 FAISS 内存索引对比。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .box-c { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2; }
+      .box-f { fill: #ECFDF5; stroke: #059669; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 26px; font-weight: 700; }
+      .head { font-size: 22px; font-weight: 700; }
+      .li { font-size: 17px; fill: #334155; }
+      .folder { fill: #FFFFFF; stroke: #64748B; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="400" rx="24"/>
+  <text class="text title" x="40" y="48">Chroma vs FAISS：课堂里的分工记忆</text>
+
+  <rect class="box-c" x="40" y="85" width="480" height="280" rx="20"/>
+  <text class="text head" x="210" y="125">Chroma</text>
+  <text class="text li" x="65" y="165">嵌入式库，PersistentClient 本地落盘</text>
+  <text class="text li" x="65" y="200">适合原型、Demo、中小集合</text>
+  <text class="text li" x="65" y="235">集合与元数据管理友好</text>
+  <rect class="folder" x="65" y="258" width="410" height="90" rx="12"/>
+  <text class="text li" x="85" y="295" fill="#0F172A">示例：examples/data/chroma_lesson24</text>
+  <text class="text li" x="85" y="325" font-size="15px" fill="#64748B">课堂：删集重建，反复运行不脏数据</text>
+
+  <rect class="box-f" x="560" y="85" width="480" height="280" rx="20"/>
+  <text class="text head" x="720" y="125">FAISS</text>
+  <text class="text li" x="585" y="165">索引算法：Flat / IVF / HNSW 等</text>
+  <text class="text li" x="585" y="200">常见内存态，追求速度与规模</text>
+  <text class="text li" x="585" y="235">本课：IndexFlatL2 体会精确与代价</text>
+  <text class="text li" x="585" y="285" font-size="16px" fill="#059669" font-weight="600">FAISS 偏检索算子；Chroma 偏带持久化的应用层封装</text>
+
+  <text class="text li" x="40" y="385">工程选型还需看规模、延迟、运维与生态，此处为教学粗分</text>
+</svg>

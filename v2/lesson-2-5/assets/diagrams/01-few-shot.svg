@@ -1,0 +1,36 @@
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Few-shot 提示</title>
+  <desc id="desc">指令、示例对、新输入</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .instr { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .ex { fill: #FFFFFF; stroke: #64748B; stroke-width: 1.5; }
+      .q { fill: #FEF3C7; stroke: #D97706; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .t { font-size: 24px; font-weight: 700; }
+      .s { font-size: 17px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 3; fill: none; marker-end: url(#m); }
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8"/></marker>
+  </defs>
+  <rect class="bg" width="1080" height="360" rx="24"/>
+  <text class="text t" x="40" y="48">Few-shot：用示例对齐输出格式</text>
+
+  <rect class="instr" x="40" y="85" width="1000" height="56" rx="12"/>
+  <text class="text s" x="58" y="120">System / Instruction：任务说明 + 输出约束（如「只输出标签」）</text>
+
+  <rect class="ex" x="40" y="160" width="480" height="80" rx="12"/>
+  <text class="text s" x="55" y="195">示例输入 1</text>
+  <text class="text s" x="55" y="220">示例输出 1（模型应对齐此形态）</text>
+
+  <rect class="ex" x="560" y="160" width="480" height="80" rx="12"/>
+  <text class="text s" x="575" y="195">示例输入 2</text>
+  <text class="text s" x="575" y="220">示例输出 2</text>
+
+  <path class="arrow" d="M540 200 H560"/>
+
+  <rect class="q" x="40" y="260" width="1000" height="72" rx="12"/>
+  <text class="text s" x="58" y="295">真实用户输入（占位符 {text}）→ 模型参照上文示例生成</text>
+  <text class="text s" x="58" y="318">示例越多，格式越稳；Token 与噪声也会上升，需权衡</text>
+</svg>

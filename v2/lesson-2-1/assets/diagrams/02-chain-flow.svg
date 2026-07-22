@@ -1,0 +1,46 @@
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">客服多步 Chain 数据流图</title>
+  <desc id="desc">展示用户消息先抽取客服信号，再通过 assign 挂回输入后流向意图判断与路由建议的多步流程。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .accent { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 22px; font-weight: 700; }
+      .sub { font-size: 17px; }
+      .mono { font-size: 17px; font-weight: 700; fill: #1D4ED8; }
+      .note { font-size: 18px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="360" rx="24"/>
+  <text class="text title" x="40" y="50">多步 Chain：客服信号如何流向最终判断</text>
+
+  <rect class="accent" x="50" y="120" width="220" height="110" rx="18"/>
+  <text class="text label" x="96" y="160">用户消息</text>
+  <text class="text sub" x="82" y="192">{ user_message: "还没发货" }</text>
+
+  <rect class="card" x="330" y="120" width="210" height="110" rx="18"/>
+  <text class="text label" x="377" y="160">Step 1</text>
+  <text class="text sub" x="364" y="192">先抽关键词 / 情绪 / 线索</text>
+
+  <rect class="accent" x="600" y="105" width="240" height="140" rx="18"/>
+  <text class="text label" x="646" y="148">RunnablePassthrough</text>
+  <text class="text mono" x="678" y="179">.assign(...)</text>
+  <text class="text sub" x="642" y="208">把 signals 挂回原输入</text>
+
+  <rect class="card" x="900" y="120" width="130" height="110" rx="18"/>
+  <text class="text label" x="930" y="160">Step 2</text>
+  <text class="text sub" x="913" y="192">意图判断 / 路由建议</text>
+
+  <path class="arrow" d="M270 175 H310"/>
+  <path class="arrow" d="M540 175 H580"/>
+  <path class="arrow" d="M840 175 H880"/>
+
+  <text class="text note" x="40" y="305">关键点：不是手工拼字符串，而是让中间信号变成新的字段，再交给下一步做更稳定的客服判断。</text>
+</svg>

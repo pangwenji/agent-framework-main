@@ -1,0 +1,41 @@
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">RAG 数据框架图</title>
+  <desc id="desc">展示 Document 到 Node 到 Embedding 到 VectorStoreIndex 的数据流。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .accent { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 22px; font-weight: 700; }
+      .sub { font-size: 17px; }
+      .note { font-size: 18px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="360" rx="24"/>
+  <text class="text title" x="40" y="50">最小 RAG 数据框架：资料如何进入索引</text>
+
+  <rect class="accent" x="50" y="127" width="180" height="96" rx="18"/>
+  <text class="text label" x="92" y="168">Document</text>
+
+  <rect class="card" x="320" y="127" width="170" height="96" rx="18"/>
+  <text class="text label" x="378" y="168">Node</text>
+
+  <rect class="accent" x="580" y="127" width="180" height="96" rx="18"/>
+  <text class="text label" x="615" y="168">Embedding</text>
+
+  <rect class="card" x="850" y="115" width="190" height="120" rx="18"/>
+  <text class="text label" x="875" y="160">VectorStoreIndex</text>
+  <text class="text sub" x="878" y="193">组织向量，供后续检索</text>
+
+  <path class="arrow" d="M230 175 H300"/>
+  <path class="arrow" d="M490 175 H560"/>
+  <path class="arrow" d="M760 175 H830"/>
+
+  <text class="text note" x="40" y="305">资料层 → 检索层 → 相似度空间 → 可检索索引</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg width="1080" height="380" viewBox="0 0 1080 380" xmlns="http://www.w3.org/2000/svg">
+  <title>Chain-of-Thought</title>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .box { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .step { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .t { font-size: 24px; font-weight: 700; }
+      .s { font-size: 17px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 3; fill: none; marker-end: url(#m); }
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8"/></marker>
+  </defs>
+  <rect class="bg" width="1080" height="380" rx="24"/>
+  <text class="text t" x="40" y="48">CoT：先推理，再结论（适合多步算术与逻辑）</text>
+
+  <rect class="box" x="40" y="85" width="1000" height="70" rx="14"/>
+  <text class="text s" x="56" y="128">复杂问题（应用题、约束推理、题干干扰信息）</text>
+
+  <path class="arrow" d="M540 155 V185"/>
+
+  <rect class="step" x="40" y="195" width="1000" height="90" rx="14"/>
+  <text class="text s" x="56" y="232">提示中要求：分步、序号、展示中间量（链式思考暴露给模型）</text>
+  <text class="text s" x="56" y="262">注意：生产上要评估是否泄露中间推理、是否增加延迟与 Token</text>
+
+  <path class="arrow" d="M540 285 V315"/>
+
+  <rect class="box" x="40" y="325" width="1000" height="40" rx="12"/>
+  <text class="text s" x="56" y="352">最终答案（可约定固定前缀如「最终答案：」便于后处理截取）</text>
+</svg>

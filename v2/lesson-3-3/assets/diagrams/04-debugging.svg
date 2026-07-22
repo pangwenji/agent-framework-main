@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">调试技巧</title>
+  <desc id="desc">打印每轮 messages、tool_call 与 Observation 便于排查。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .log { fill: #1E293B; stroke: #334155; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .mono { font-size: 15px; fill: #E2E8F0; font-family: Menlo, Monaco, monospace; }
+      .sub { font-size: 16px; fill: #334155; }
+    </style>
+  </defs>
+  <rect class="bg" width="1080" height="360" rx="24"/>
+  <text class="text title" x="40" y="50">调试：verbose=debug 看每轮消息</text>
+  <rect class="log" x="60" y="100" width="960" height="180" rx="12"/>
+  <text class="mono" x="80" y="135">[1] HumanMessage: 杭州天气?</text>
+  <text class="mono" x="80" y="165">[2] AIMessage tool_calls=[get_weather]</text>
+  <text class="mono" x="80" y="195">[3] ToolMessage: 小雨 20°C</text>
+  <text class="mono" x="80" y="225">[4] AIMessage: 杭州今天小雨...</text>
+  <text class="text sub" x="40" y="310">对照 tool_call 与 Observation 是否一致</text>
+</svg>

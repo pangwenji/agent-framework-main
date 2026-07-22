@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="400" viewBox="0 0 1080 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Function Calling 流程</title>
+  <desc id="desc">模型根据 tools schema 返回 tool_calls；应用层执行工具后以 ToolMessage 回填。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .llm { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2; }
+      .rt { fill: #ECFDF5; stroke: #059669; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 20px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+  <rect class="bg" width="1080" height="400" rx="24"/>
+  <text class="text title" x="40" y="50">Function Calling：schema -&gt; tool_calls -&gt; 执行 -&gt; 回填</text>
+
+  <rect class="llm" x="40" y="95" width="300" height="240" rx="16"/>
+  <text class="text label" x="130" y="135">LLM</text>
+  <text class="text sub" x="58" y="175">输入：用户消息 + tools schema</text>
+  <text class="text sub" x="58" y="210">输出：tool_calls（函数名 + JSON 参数）</text>
+  <text class="text sub" x="58" y="280">模型只「提议」，不真正执行</text>
+
+  <rect class="rt" x="400" y="120" width="280" height="70" rx="12"/>
+  <text class="text label" x="455" y="162">应用层 @tool</text>
+  <text class="text sub" x="418" y="188">你的 Python 真正执行</text>
+
+  <rect class="rt" x="400" y="230" width="280" height="70" rx="12"/>
+  <text class="text label" x="448" y="272">ToolMessage 回填</text>
+  <text class="text sub" x="418" y="298">把结果塞回对话历史</text>
+
+  <rect class="llm" x="760" y="165" width="260" height="100" rx="16"/>
+  <text class="text label" x="830" y="210">最终自然语言回答</text>
+
+  <path class="arrow" d="M340 155 H390"/>
+  <path class="arrow" d="M340 265 H390"/>
+  <path class="arrow" d="M680 265 H750"/>
+  <path class="arrow" d="M680 155 L730 155 L730 215 H760"/>
+
+  <text class="text sub" x="40" y="370">执行权在应用侧：权限、审计、限流、防注入。</text>
+</svg>

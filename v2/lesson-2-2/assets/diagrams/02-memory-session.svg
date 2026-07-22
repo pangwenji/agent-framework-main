@@ -1,0 +1,45 @@
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">消息历史与会话图</title>
+  <desc id="desc">展示 session_id、history 存储、MessagesPlaceholder 注入以及多轮对话的关系。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .accent { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 22px; font-weight: 700; }
+      .sub { font-size: 17px; }
+      .note { font-size: 18px; fill: #334155; }
+      .arrow { stroke: #1D4ED8; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .return { stroke: #1D4ED8; stroke-width: 4; fill: none; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="360" rx="24"/>
+  <text class="text title" x="40" y="50">多轮对话：同一个 session 如何持续带历史</text>
+
+  <rect class="accent" x="50" y="127" width="170" height="96" rx="18"/>
+  <text class="text label" x="92" y="168">session_id</text>
+
+  <rect class="card" x="300" y="115" width="210" height="120" rx="18"/>
+  <text class="text label" x="344" y="160">History Store</text>
+  <text class="text sub" x="344" y="192">保存 user / ai 消息</text>
+
+  <rect class="accent" x="590" y="115" width="230" height="120" rx="18"/>
+  <text class="text label" x="620" y="160">MessagesPlaceholder</text>
+  <text class="text sub" x="647" y="192">把 history 注入 prompt</text>
+
+  <rect class="card" x="900" y="127" width="140" height="96" rx="18"/>
+  <text class="text label" x="952" y="168">LLM</text>
+
+  <path class="arrow" d="M220 175 H280"/>
+  <path class="arrow" d="M510 175 H570"/>
+  <path class="arrow" d="M820 175 H880"/>
+  <path class="return" d="M970 223 V268 H405 V236"/>
+  <text class="text sub" x="860" y="260">本轮回答写回 history</text>
+
+  <text class="text note" x="40" y="325">关键点：不是模型自己记住，而是系统按 session_id 持续把历史重新带回来。</text>
+</svg>

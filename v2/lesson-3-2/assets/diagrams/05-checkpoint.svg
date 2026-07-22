@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="360" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">断点续跑</title>
+  <desc id="desc">Checkpointer 按 thread_id 持久化状态，invoke(None) 可继续执行。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .store { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2; }
+      .run { fill: #ECFDF5; stroke: #059669; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #334155; }
+    </style>
+  </defs>
+  <rect class="bg" width="1080" height="360" rx="24"/>
+  <text class="text title" x="40" y="50">断点续跑：checkpointer + thread_id</text>
+  <rect class="run" x="80" y="120" width="200" height="72" rx="14"/>
+  <text class="text label" x="130" y="162">invoke #1</text>
+  <rect class="store" x="400" y="110" width="280" height="92" rx="14"/>
+  <text class="text label" x="455" y="150">InMemorySaver</text>
+  <text class="text sub" x="420" y="178">get_state / snapshot</text>
+  <rect class="run" x="800" y="120" width="200" height="72" rx="14"/>
+  <text class="text label" x="850" y="162">invoke(None)</text>
+  <text class="text sub" x="40" y="280">config = {&quot;configurable&quot;: {&quot;thread_id&quot;: &quot;...&quot;}}</text>
+</svg>

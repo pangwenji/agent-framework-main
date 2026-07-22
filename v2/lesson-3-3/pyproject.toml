@@ -1,0 +1,19 @@
+[project]
+name = "lesson-3-3"
+version = "0.1.0"
+description = "Agent 实战与练习：天气 Agent、多工具协作、错误处理、调试技巧"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-community>=0.3.0",
+    "dashscope>=1.14.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "typing_extensions>=4.0.0",
+    "ipykernel>=7.2.0",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="400" viewBox="0 0 1080 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">人机协作</title>
+  <desc id="desc">interrupt 暂停图执行，Command(resume) 带入人工决策后继续。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .auto { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2; }
+      .human { fill: #FEF3C7; stroke: #D97706; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #334155; }
+    </style>
+  </defs>
+  <rect class="bg" width="1080" height="400" rx="24"/>
+  <text class="text title" x="40" y="50">人机协作：interrupt() + Command(resume=...)</text>
+  <rect class="auto" x="80" y="130" width="160" height="56" rx="12"/>
+  <text class="text label" x="120" y="163">draft</text>
+  <rect class="human" x="320" y="120" width="200" height="76" rx="12"/>
+  <text class="text label" x="360" y="155">human_review</text>
+  <text class="text sub" x="335" y="178">interrupt 等人审批</text>
+  <rect class="auto" x="600" y="130" width="160" height="56" rx="12"/>
+  <text class="text label" x="640" y="163">publish</text>
+  <text class="text sub" x="40" y="320">必须启用 checkpointer；节点会重跑，注意副作用</text>
+</svg>

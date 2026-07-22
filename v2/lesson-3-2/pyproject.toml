@@ -1,0 +1,25 @@
+[project]
+name = "lesson-3-2"
+version = "0.1.0"
+description = "LangGraph 状态机：StateGraph、节点边、条件分支、循环、断点续跑、人机协作"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langgraph>=0.2.0",
+    "dashscope>=1.14.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "typing_extensions>=4.0.0",
+    "ipykernel>=7.2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "app/agent",
+]

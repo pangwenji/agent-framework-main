@@ -1,0 +1,24 @@
+.DS_Store
+**/.DS_Store
+
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+.idea/
+**/.idea/
+
+# 课堂脚本运行时生成的本地数据
+**/examples/data/chroma_lesson24/
+**/examples/reference/data/chroma_lesson24/

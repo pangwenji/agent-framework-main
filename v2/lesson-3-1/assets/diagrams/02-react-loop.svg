@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="440" viewBox="0 0 1080 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">ReAct 循环</title>
+  <desc id="desc">Thought、Action、Observation 交替，直到给出 Final Answer；现代 API 常用 tool calling 表达 Action。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .box { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .accent { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 20px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #334155; }
+      .arrow { stroke: #059669; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .loop { stroke: #059669; stroke-width: 2.5; fill: none; stroke-dasharray: 8 5; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#059669" />
+    </marker>
+  </defs>
+  <rect class="bg" width="1080" height="440" rx="24"/>
+  <text class="text title" x="40" y="50">ReAct：Thought -&gt; Action -&gt; Observation -&gt; 终答</text>
+
+  <rect class="accent" x="80" y="110" width="160" height="72" rx="14"/>
+  <text class="text label" x="118" y="155">用户问题</text>
+
+  <rect class="box" x="320" y="100" width="200" height="64" rx="12"/>
+  <text class="text label" x="365" y="140">Thought</text>
+  <text class="text sub" x="338" y="168">推理：下一步做什么</text>
+
+  <rect class="box" x="320" y="190" width="200" height="64" rx="12"/>
+  <text class="text label" x="372" y="230">Action</text>
+  <text class="text sub" x="328" y="258">调用工具（tool_calls）</text>
+
+  <rect class="box" x="320" y="280" width="200" height="64" rx="12"/>
+  <text class="text label" x="345" y="320">Observation</text>
+  <text class="text sub" x="338" y="348">工具返回结果</text>
+
+  <rect class="accent" x="620" y="190" width="220" height="72" rx="14"/>
+  <text class="text label" x="655" y="235">Final Answer</text>
+
+  <path class="arrow" d="M240 146 H310"/>
+  <path class="arrow" d="M420 164 L420 190"/>
+  <path class="arrow" d="M420 254 L420 280"/>
+  <path class="arrow" d="M520 312 L600 226"/>
+  <path class="loop" d="M 420 344 L 420 390 L 260 390 L 260 132 L 320 132"/>
+
+  <text class="text sub" x="40" y="410">现代实现：bind_tools 解析 Action，比纯文本 Action: 更稳。</text>
+</svg>

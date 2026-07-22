@@ -1,0 +1,50 @@
+<svg width="1080" height="380" viewBox="0 0 1080 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">检索优化：top_k、MMR、阈值</title>
+  <desc id="desc">从 top_k 到 MMR 再到相似度阈值后处理。</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #2563EB; stroke-width: 2; }
+      .accent { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2; }
+      .mmr { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 2; }
+      .post { fill: #FEF3C7; stroke: #D97706; stroke-width: 2; }
+      .text { fill: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 26px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 700; }
+      .sub { font-size: 15px; fill: #475569; }
+      .arrow { stroke: #1D4ED8; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="380" rx="24"/>
+  <text class="text title" x="40" y="48">检索优化：够得着、少重复、剔杂质</text>
+
+  <rect class="accent" x="50" y="100" width="200" height="100" rx="16"/>
+  <text class="text label" x="105" y="145">top_k</text>
+  <text class="text sub" x="70" y="175">取回候选条数</text>
+  <text class="text sub" x="70" y="195">太小易漏，太大易噪</text>
+
+  <path class="arrow" d="M250 150 H320"/>
+
+  <rect class="mmr" x="320" y="100" width="220" height="100" rx="16"/>
+  <text class="text label" x="390" y="145">MMR</text>
+  <text class="text sub" x="335" y="175">相关性与多样性</text>
+  <text class="text sub" x="335" y="195">缓解结果彼此太像</text>
+
+  <path class="arrow" d="M540 150 H610"/>
+
+  <rect class="post" x="610" y="100" width="220" height="100" rx="16"/>
+  <text class="text label" x="640" y="145">阈值后处理</text>
+  <text class="text sub" x="625" y="175">SimilarityPostprocessor</text>
+  <text class="text sub" x="625" y="195">先弄清 score 含义</text>
+
+  <path class="arrow" d="M830 150 H900"/>
+
+  <rect class="card" x="900" y="100" width="150" height="100" rx="16"/>
+  <text class="text label" x="925" y="150">送下游</text>
+  <text class="text sub" x="910" y="180">LLM 或重排</text>
+
+  <text class="text sub" x="40" y="280">召不回：调大 top_k 或改切块与嵌入；太重复：优先试 MMR；劣质命中：阈值过滤</text>
+</svg>
